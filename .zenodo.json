@@ -4,14 +4,14 @@
   "version": "2.0.0",
   "creators": [
     {
-      "name": "Ha, Vo Thanh",
-      "affiliation": "University of Transport and Communications, Hanoi, Vietnam",
-      "orcid": "0000-0003-4023-260X"
-    },
-    {
       "name": "Vinh, Vo Quang",
       "affiliation": "Electric Power University, Hanoi, Vietnam",
       "orcid": "0009-0008-9011-2327"
+    },
+    {
+      "name": "Ha, Vo Thanh",
+      "affiliation": "University of Transport and Communications, Hanoi, Vietnam",
+      "orcid": "0000-0003-4023-260X"
     }
   ],
   "description": "<p>Reproducibility package for a two-tier controller of a battery-supercapacitor hybrid energy storage system in an electric vehicle: disturbance-compensated feedback with an adaptive gain in a fixed boundary layer (tier 1) and a safety-filtered TD3 supervisor (tier 2). Simulation only; no experimental or hardware-in-the-loop data.</p><p>Contents: Python simulator and NumPy TD3 implementation, a separate Simulink implementation (MIT), trained actor networks, processed results, tables and figures (CC BY 4.0), and scripts that rebuild the result tables and figures and rerun the simulations behind them.</p><p>The speed profiles are third-party data (NREL FASTSim, US EPA) and keep their own terms; see <code>DATA_LICENSE.md</code>. The raw time series (about 0.4 GB) are not included and can be regenerated.</p>",
