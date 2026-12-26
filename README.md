@@ -80,6 +80,8 @@ python reproduce.py quick            # 7 simulations against stored results, a f
 python scripts/make_tables.py        # Tables 3-10, A2, A3 from the stored results, no simulation
 python scripts/make_figures.py       # Figures 3-7 (some are simulated again, about three minutes)
 python scripts/make_diagrams.py      # Figures 1-2
+python scripts/make_supplement_tables.py    # Tables S1-S32 from the stored results, no simulation
+python scripts/make_supplement_figures.py   # Figures S1-S4 from the stored results, no simulation
 ```
 
 To rerun the simulations behind a table:
@@ -98,8 +100,22 @@ To rerun the simulations behind a table:
 | Table A2 | `r1_tang1_chot_*.jsonl` | `python scripts/r1_tang1_chot.py chot` |
 | Table A3 | `r1_bien_nhieu_chot.jsonl` | `python scripts/r1_bien_nhieu.py chot` |
 | Figs 3–7 | the files above | `python scripts/make_figures.py` |
+| Tables S1–S3, S15 | `r1_tier1_baselines.json`, `r1_tang1_chot_chot.jsonl`, `timing_two_tier.json` | `r1_tier1_baselines.py`, `r1_tang1_chot.py` |
+| Tables S4, S9 | files of Table 4, `lambda_robustness.json`, `agent_schedule_replay.jsonl` | `asmc_compare.py`, `lambda_robustness.py`, `agent_schedule_replay.py` |
+| Tables S5, S6, S19, S20 | files of Table 6 | `evaluate.py`, `r1_eval_locked.py` |
+| Table S7 | `resistive_losses.json` | `evaluate.py`, then `resistive_losses.py` |
+| Tables S8, S30 | `archive_reduced_storage/`, `configs/reduced_storage.yaml` | – |
+| Tables S10–S12, S17 | `r1_tradeoff.json`, `r1_dosmc_ci.json` | `r1_tradeoff.py`, `r1_dosmc_ci.py` |
+| Tables S13, S21–S23, Figs S1–S3 | `simulink/results/` | `simulink/run_all.m`, then `simulink/tools/collect_windows.py` |
+| Table S14 | `r1_vsc_chot.json` | `r1_vsc_chot.py` |
+| Tables S16, S18, S32 | `outer_loop_study/results/x12_sach.jsonl`, `x6.jsonl`, `x13_wltc_extra_high.jsonl` | `outer_loop_study/scripts/x12.py`, `x6.py`, `x13_wltc_extra_high.py` |
+| Table S24 | `results/power_limit/` | `power_limit.py` |
+| Tables S25–S28 | `new_cycles/results/*.jsonl` | `new_cycles/run.py` |
+| Table S29 | `configs/nominal.yaml` | – |
+| Table S31 | `mass_sensitivity.json` | `mass_sensitivity.py` |
+| Fig. S4 | `data/agents/*.json` | `train.py` |
 
-File names without a folder are in `data/processed/`. `--seed 101` restricts `reproduce.py` to one noise seed and `--procs N` sets the number of
+Data files without a folder are in `data/processed/`, scripts without a folder in `scripts/`. `--seed 101` restricts `reproduce.py` to one noise seed and `--procs N` sets the number of
 processes. The scripts of the last rows overwrite or extend their stored file, so work in a copy. Results are deterministic on one machine;
 between machines rounding can differ. The loop closed by TD3 or MPC-EMS amplifies such differences, most of all in runs with a power
 shortfall, and `reproduce.py` states the tolerance it uses for each group.
@@ -141,7 +157,7 @@ In `outer_loop_study`, the scripts read and write the current folder: run them f
 ## Not in this repository
 
 * Raw time series of each run (about 0.4 GB); `scripts/evaluate.py` regenerates them.
-* Some scripts that format the tables of the supplementary material. Their result files are here.
+* The full Simulink logs `sim_*.mat` (about 70 MB). `run_all.m` writes them again; the values behind the tables and figures are in `simulink/results/`.
 * The manuscript itself.
 
 ## Licences
