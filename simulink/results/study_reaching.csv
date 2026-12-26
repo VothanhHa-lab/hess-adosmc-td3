@@ -1,0 +1,27 @@
+# All 50 us samples: max_abs_Dtil_true; min_ratio_ks_Dtil_50us; max_abs_s_over_phi; n_outside; margin_min_50us (only where re-run); n_violations_50us.
+# Decimated 0.5 ms log: every other computed quantity (fast noise peaks between logged samples are missed).
+# margin M = ks - |D~| - (ks - k_min)/(k'*tau_env); delta_star = max(|D~| - beta_t*eps) = k_min - min M; Assumption 1 needs delta_star < k_min = 120 V/s.
+# Fixed layer (A-DO-SMC fixed layer, DO-SMC): phi constant, so M = ks - |D~|. For DO-SMC the estimate eps is computed but not used by the controller.
+# how_checked: ratio_all_samples = follows from min ratio >= beta/beta_t = 1.0909 (scaled layer) or > 1 (fixed layer); NaN violations = not settled; direct_all_samples = M counted at every 50 us sample.
+# Finite numerical check on 3 s windows, not a proof of Assumption 1.
+window,noise,controller,lambda_1ps,max_abs_Dtil_true_Vps,max_estimate_eps_Vps,median_estimate_eps_Vps,estimate_over_true_at_min_ratio,min_ratio_ks_Dtil_50us,min_ratio_ks_Dtil_log,max_abs_s_over_phi,phi_min_V,phi_max_V,max_shrink_rate_measured_Vps,max_shrink_rate_bound_Vps,margin_min_log_Vps,delta_star_log_Vps,s_over_phi_at_min_margin,t_min_margin_s,margin_min_50us_Vps,n_violations_50us,how_checked,n_outside,matlab_version
+N1,off,A-DO-SMC (proposed),100,1973.327,1964.970,82.950,0.4704,1.0782,1.0785,0.7382,1.7500,1.7500,0.000,0.000,25.260,NaN,0.3786,445.0020,NaN,0,ratio_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+N1,off,A-DO-SMC (proposed),250,801.321,799.946,33.614,0.4410,1.1239,1.1275,0.6382,1.7500,1.7500,0.000,0.000,28.298,NaN,0.2058,445.0015,NaN,0,ratio_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+N1,off,A-DO-SMC (proposed),800,250.898,250.743,10.597,0.3873,1.4273,1.4387,0.5065,1.7500,1.7500,0.000,0.000,52.796,NaN,0.0802,445.0010,NaN,0,ratio_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+N1,off,A-DO-SMC (proposed),150,1329.063,1325.303,55.759,0.4508,1.0854,1.0856,0.7014,1.7500,1.7500,0.000,0.000,25.080,NaN,0.3194,445.0020,NaN,0,ratio_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+N1,off,A-DO-SMC (scaled layer),100,1973.826,1965.709,82.964,0.4732,1.0874,1.0878,0.6399,0.5001,12.7857,243.256,245.714,9.083,110.917,0.3032,445.0020,8.953,0,direct_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+N1,off,A-DO-SMC (scaled layer),250,801.195,799.862,33.653,0.4438,1.1315,1.1360,0.6048,0.5000,5.4991,98.664,99.983,19.414,100.586,0.2147,445.0015,NaN,0,ratio_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+N1,off,A-DO-SMC (scaled layer),800,250.882,250.731,10.597,0.3901,1.4287,1.4453,0.5043,0.5000,2.0671,30.891,31.341,48.290,71.710,0.1176,445.0010,NaN,0,ratio_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+N1,off,DO-SMC (k_s = 2600),100,1973.826,17035.191,83.453,0.9959,1.3172,1.3172,0.7513,10.8333,10.8333,0.000,0.000,626.174,NaN,0.7512,446.0000,NaN,0,ratio_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+N1,off,DO-SMC (k_s = 2600),250,801.195,6870.283,33.688,0.9983,3.2452,3.2452,0.3065,10.8333,10.8333,0.000,0.000,1798.805,NaN,0.3065,446.0000,NaN,0,ratio_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+N1,off,DO-SMC (k_s = 2600),800,250.882,2154.868,10.633,0.9994,10.3634,10.3634,0.0962,10.8333,10.8333,0.000,0.000,2349.118,NaN,0.0962,446.0000,NaN,0,ratio_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+W1,on,A-DO-SMC (proposed),100,3690.439,2228.758,334.013,0.6423,0.9102,1.0453,1.0010,1.7500,1.7500,0.000,0.000,66.443,NaN,0.8359,445.0090,-234.915,3,direct_all_samples,1,26.2.0.3468271 (R2026b) Update 2
+W1,on,A-DO-SMC (proposed),250,1783.385,1103.800,306.133,0.7460,1.0022,1.2104,0.8763,1.7500,1.7500,0.000,0.000,156.776,NaN,0.5521,447.0305,NaN,0,ratio_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+W1,on,A-DO-SMC (proposed),800,915.636,579.247,290.992,0.5715,0.9547,1.0879,0.6871,1.7500,1.7500,0.000,0.000,45.715,NaN,0.3038,447.0405,-25.469,1,direct_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+W1,on,A-DO-SMC (proposed),150,2646.702,1611.913,321.032,0.6691,0.9496,1.1012,0.9461,1.7500,1.7500,0.000,0.000,124.554,NaN,0.7806,445.0090,-96.892,2,direct_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+W1,on,A-DO-SMC (scaled layer),100,2259.603,2226.585,334.015,0.7361,1.1190,1.3595,0.6184,1.8116,14.4162,276.936,278.323,125.673,-5.673,0.2452,445.0035,NaN,0,ratio_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+W1,on,A-DO-SMC (scaled layer),250,1128.758,1107.411,305.926,0.9097,1.1838,1.5248,0.5574,1.8256,7.4213,137.737,138.426,169.394,-49.394,0.1971,446.7215,NaN,0,ratio_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+W1,on,A-DO-SMC (scaled layer),800,619.015,578.477,290.854,0.6444,1.0480,1.2267,0.4301,1.8105,4.1155,71.949,72.310,67.430,52.570,0.2527,447.0405,-10.119,1,direct_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+W1,on,DO-SMC (k_s = 2600),100,2259.603,16979.545,334.546,1.0067,1.1506,1.2378,0.7889,10.8333,10.8333,0.000,0.000,499.524,NaN,0.7775,445.9980,NaN,0,ratio_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+W1,on,DO-SMC (k_s = 2600),250,1128.758,6792.622,306.130,1.0494,2.3034,2.7014,0.3607,10.8333,10.8333,0.000,0.000,1637.528,NaN,0.3259,445.9830,NaN,0,ratio_all_samples,0,26.2.0.3468271 (R2026b) Update 2
+W1,on,DO-SMC (k_s = 2600),800,619.015,2137.489,290.854,0.7480,4.2002,4.7926,0.1559,10.8333,10.8333,0.000,0.000,2057.500,NaN,0.0917,445.8990,NaN,0,ratio_all_samples,0,26.2.0.3468271 (R2026b) Update 2

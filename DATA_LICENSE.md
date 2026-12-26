@@ -1,16 +1,15 @@
 # Data licences
 
-This repository mixes three kinds of data. They do **not** share one licence.
-
-| Path | Origin | Licence / terms |
+| Path | Origin | Terms |
 |---|---|---|
-| `data/agents/` (trained TD3 actors, `.npz` weights and training metadata `.json`) | Produced by the authors with `scripts/train.py` | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) |
-| `data/processed/`, `results/` (result JSON, tables, figures) | Produced by the authors with this code | CC BY 4.0 |
-| `data/cycles/` (1 Hz speed profiles) | **Third party.** Copied unmodified from the NREL FASTSim repository, pinned at commit `63808be8d09cb191047b536a2b9b7f883dbbd0c3` (branch `fastsim-2`), see `data/cycles/SOURCE_COMMIT.txt` | **Not relicensed by us.** Each file keeps the terms of its source. See `data/cycles/README.md`. |
+| `data/agents/`, `archive_reduced_storage/agents/`, network weights in `simulink/data/` | trained by the authors with this code | CC BY 4.0 |
+| `data/processed/`, `results/`, `outer_loop_study/results/`, `new_cycles/results/`, `simulink/results/`, `archive_reduced_storage/processed/` | computed by the authors with this code | CC BY 4.0 |
+| `data/cycles/*.csv`, and the load profiles derived from them in `simulink/data/` | **third party**, NREL FASTSim, commit `63808be8d09cb191047b536a2b9b7f883dbbd0c3` | not relicensed; see `data/cycles/README.md` |
+| `new_cycles/data/cycles/*.csv` | **third party**, US EPA drive schedules, converted to CSV | not relicensed; see `data/cycles/README.md` |
 
-Because the cycle files are third-party, the CC BY 4.0 grant above applies only to
-the first two rows. Do not read the MIT licence of the code, or CC BY 4.0, as
-covering `data/cycles/`.
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 
-If you redistribute this repository, keep `data/cycles/README.md` and
-`SOURCE_COMMIT.txt` with the cycle files.
+No measured vehicle data are included. The Tesla Model 3 values in `configs/nominal.yaml` are parameters quoted from Rosenberger et al.
+(World Electric Vehicle Journal 15(6):268, 2024).
+
+When redistributing the repository, keep `data/cycles/README.md`, `SOURCE_COMMIT.txt`, `FASTSIM_LICENSE` and `FASTSIM_NOTICE` with the cycle files.

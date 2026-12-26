@@ -1,0 +1,47 @@
+{
+ "note": "Revision R1: does the fixed layer still help without measurement noise? US06 x1.0, fixed supervisor, noise-free, DOB-PI (k'=240)\nvs fixed layer (phi0 = 3 V). Report only, nothing is tuned. Output: data/processed/r1_noise_effect.json",
+ "runs": [
+  {
+   "name": "DOB-PI",
+   "lam": 100.0,
+   "max_dev_V": 2.692474367011357,
+   "rms_e_V": 0.058934847167944615,
+   "rms_du_A": 0.003579766265526423
+  },
+  {
+   "name": "DOB-PI",
+   "lam": 250.0,
+   "max_dev_V": 1.478702978014951,
+   "rms_e_V": 0.027062502678864845,
+   "rms_du_A": 0.0035774163513027112
+  },
+  {
+   "name": "DOB-PI",
+   "lam": 800.0,
+   "max_dev_V": 0.5338204994026796,
+   "rms_e_V": 0.008971193482320856,
+   "rms_du_A": 0.003574171964452919
+  },
+  {
+   "name": "A-DO-SMC-FL",
+   "lam": 100.0,
+   "max_dev_V": 1.3679551995892894,
+   "rms_e_V": 0.054217263698717856,
+   "rms_du_A": 0.0035780411664169684
+  },
+  {
+   "name": "A-DO-SMC-FL",
+   "lam": 250.0,
+   "max_dev_V": 0.9140278724654536,
+   "rms_e_V": 0.03944166945436142,
+   "rms_du_A": 0.0035775942423561424
+  },
+  {
+   "name": "A-DO-SMC-FL",
+   "lam": 800.0,
+   "max_dev_V": 0.6655997397539863,
+   "rms_e_V": 0.02063519870441692,
+   "rms_du_A": 0.0035744584952389345
+  }
+ ]
+}

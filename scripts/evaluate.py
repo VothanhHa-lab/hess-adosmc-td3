@@ -145,7 +145,7 @@ def main():
     todo = [j for j in jobs if _key(j) not in done]
     print(f"[eval] {len(jobs)} runs, {len(done)} already done, {len(todo)} to run", flush=True)
     t0 = time.time()
-    with Pool(2) as pool:
+    with Pool(int(os.environ.get("R1_PROCS", 2))) as pool:
         for name, it, sc, sd, s in pool.imap_unordered(job, todo, chunksize=1):
             with open(part, "a") as f:
                 f.write(json.dumps({"name": name, "item": it, "scale": sc, "seed": sd, "summary": s},
