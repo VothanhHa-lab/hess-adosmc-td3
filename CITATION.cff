@@ -8,13 +8,13 @@ abstract: >-
   Reproducibility package for a two-tier controller of a battery-supercapacitor hybrid energy storage system in an electric vehicle: disturbance-compensated feedback with an adaptive gain in a fixed boundary layer (tier 1) and a safety-filtered TD3 supervisor (tier 2). Simulation only; no experimental or hardware-in-the-loop data.
 authors:
   - family-names: "Vo"
-    given-names: "Quang Vinh"
-    affiliation: "Electric Power University, Hanoi, Vietnam"
-    orcid: "https://orcid.org/0009-0008-9011-2327"
-  - family-names: "Vo"
     given-names: "Thanh Ha"
     affiliation: "University of Transport and Communications, Hanoi, Vietnam"
     orcid: "https://orcid.org/0000-0003-4023-260X"
+  - family-names: "Vo"
+    given-names: "Quang Vinh"
+    affiliation: "Electric Power University, Hanoi, Vietnam"
+    orcid: "https://orcid.org/0009-0008-9011-2327"
 repository-code: "https://github.com/VothanhHa-lab/hess-adosmc-td3"
 license: MIT
 keywords:

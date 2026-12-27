@@ -3,7 +3,7 @@
 Code, trained agents, processed results and Simulink model for the manuscript
 
 > **Two-Tier Control of Battery–Supercapacitor Electric Vehicles: Disturbance-Compensated Feedback with Adaptive Gain and
-> Safety-Filtered Energy Supervision**, Vo Quang Vinh and Vo Thanh Ha (manuscript submitted; the title may change).
+> Safety-Filtered Energy Supervision**, Vo Thanh Ha and Vo Quang Vinh (manuscript submitted; the title may change).
 
 Archived release v2.0.0 (DOI): https://doi.org/10.5281/zenodo.25675460
 
