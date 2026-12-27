@@ -3,6 +3,7 @@ message: "If you use this software or the trained agents, please cite it using t
 type: software
 title: "Code, trained agents and processed results for: Two-Tier Control of Battery-Supercapacitor Electric Vehicles: Disturbance-Compensated Feedback with Adaptive Gain and Safety-Filtered Energy Supervision"
 version: 2.0.0
+doi: "10.5281/zenodo.25675460"
 abstract: >-
   Reproducibility package for a two-tier controller of a battery-supercapacitor hybrid energy storage system in an electric vehicle: disturbance-compensated feedback with an adaptive gain in a fixed boundary layer (tier 1) and a safety-filtered TD3 supervisor (tier 2). Simulation only; no experimental or hardware-in-the-loop data.
 authors:
