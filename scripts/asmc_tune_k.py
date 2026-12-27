@@ -13,7 +13,7 @@ from hess.cycles import cycle_profile  # noqa: E402
 from hess.env import run_episode  # noqa: E402
 from hess.params import CTRL_ASMC  # noqa: E402
 from hess.supervisors import FixedSupervisor  # noqa: E402
-CFG = yaml.safe_load(open(os.path.join(ROOT, "configs", "nominal.yaml")))
+CFG = yaml.safe_load(open(os.path.join(ROOT, "configs", "submitted_law.yaml")))
 T1 = json.load(open(os.path.join(ROOT, "data", "processed", "tier1_m3.json")))
 KMAX = float(T1["ks_hi"]); TAUS = float(CFG["supervision"]["tau_f"]["value"])
 EPS = [0.25, 0.5, 1.0, 2.0]; GAM = [1.0e3, 1.0e4]

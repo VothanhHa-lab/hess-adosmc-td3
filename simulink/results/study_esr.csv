@@ -1,0 +1,9 @@
+case,max_abs_isc_A,max_abs_dv_V,max_abs_dE_pct,rms_dE_pct,max_abs_dE_kJ,max_abs_dPrec_W,mean_abs_dPrec_W,mean_dPrec_W,max_abs_Prec_terminal_W,rms_dPrec_over_rms_Prec_internal_pct,mean_abs_dPrec_over_mean_abs_Psc_pct,ib_ref_at_limit_pct,cutoff_pct,n_cutoff_entries_min,vC_first_cutoff_V,vsc_t_min_V,vC_min_V,E_above_floor_first_cutoff_kJ,Rloss_over_Eterm_discharge_pct
+W1,157.76,8.51905,5.38865,1.73122,55.0308,1100.62,251.111,-6.89981,1183.72,187.57,2.27044,10.5833,0,0,NaN,303.347,310.45,NaN,1.49115
+W2,348.489,18.8184,12.1509,5.52963,114.85,2297,768.739,237.057,3972.89,68.306,2.2948,39.4,0,0,NaN,280.602,295.241,NaN,4.87321
+S1,180.194,9.73049,9.86499,2.8905,38.2967,765.934,185.68,9.93826,7791.01,3.15662,2.27848,57.6333,15.1833,456,192.747,182.399,189.954,20.9506,2.58421
+S2,714.354,38.5751,31.9691,15.8446,162.745,3254.91,1361.84,-248.238,11510.7,22.3517,2.27039,66.8,2.33333,138,220.664,181.275,212.876,142.132,12.7769
+bound_discharge_all,800,43.2,40.7716,NaN,320.604,6412.09,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,144.3,187.5,NaN,NaN
+bound_discharge_allowed,800,43.2,33.9316,NaN,320.604,6412.09,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,187.6,230.8,NaN,NaN
+bound_charge_all,800,43.2,51.3884,NaN,359.796,7195.91,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,230.7,187.5,NaN,NaN
+bound_charge_allowed,800,43.2,51.3884,NaN,320.514,6410.28,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,230.7,187.5,NaN,NaN

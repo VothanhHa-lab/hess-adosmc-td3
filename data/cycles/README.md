@@ -1,32 +1,30 @@
 # Drive-cycle speed profiles (third-party data)
 
-These CSV files are **not authored by the repository authors**. They are speed-versus-time
-profiles (1 Hz) taken, unmodified, from the NREL FASTSim repository
-(https://github.com/NREL/fastsim, branch `fastsim-2`) at the commit recorded in
-`SOURCE_COMMIT.txt` (`63808be8d09cb191047b536a2b9b7f883dbbd0c3`).
+These 1 Hz speed profiles were not made by the authors of this repository and are **not** covered by its MIT or CC BY 4.0 licences.
 
-| File | Cycle | Use in this study |
+## In this folder: from NREL FASTSim
+
+Copied unmodified from https://github.com/NREL/fastsim (branch `fastsim-2`), commit `63808be8d09cb191047b536a2b9b7f883dbbd0c3`
+(`SOURCE_COMMIT.txt`). That repository is distributed under the Apache License 2.0; its licence and notice at that commit are reproduced here as
+`FASTSIM_LICENSE` and `FASTSIM_NOTICE`.
+
+| File | Cycle | Use |
 |---|---|---|
-| `udds.csv`, `hwfet.csv`, `NREL13.csv`, `TSDC_tripno_42648_cycle.csv` | UDDS, HWFET, NREL13, one TSDC trip | train |
-| `wltc_low_3.csv`, `wltc_medium_3b.csv` | WLTC low / medium | validation |
-| `us06.csv`, `wltc_high_3b.csv`, `wltc_extrahigh_3.csv` | US06, WLTC high, WLTC extra-high | test |
-| `wmtc_all.csv`, `ftpmc1b.csv`, `longHaulDriveCycle.csv` | WMTC, FTP-MC1b, long-haul | additional held-out |
+| `udds.csv`, `hwfet.csv`, `NREL13.csv`, `TSDC_tripno_42648_cycle.csv` | UDDS, HWFET, NREL13, one TSDC trip | training |
+| `wltc_low_3.csv`, `wltc_medium_3b.csv` | WLTC low, medium | validation |
+| `us06.csv`, `wltc_high_3b.csv`, `wltc_extrahigh_3.csv` | US06, WLTC high, extra-high | test |
+| `wmtc_all.csv`, `ftpmc1b.csv`, `longHaulDriveCycle.csv` | WMTC, FTP-MC1b, long-haul | added later |
 
-Only the cycles that the code actually reads are included (two further files present in the
-working copy, `accel.csv` and `wltc_3b.csv`, are unused and were left out on purpose to keep
-the amount of redistributed third-party data minimal).
+FASTSim states no separate terms for individual cycle files. The name of `TSDC_tripno_42648_cycle.csv` points to NREL's Transportation Secure
+Data Center; the FASTSim repository distributes it without further terms. If in doubt, fetch the files from FASTSim at the commit above.
 
-## Licence status (read before redistributing)
+## In `new_cycles/data/cycles/`: from the US EPA
 
-* The FASTSim repository is published by NREL (now the National Laboratory of the Rockies)
-  and its repository page lists the **Apache-2.0** licence. The repository page says nothing
-  specific about licensing of the individual cycle files.
-* The authors have **not verified file-by-file terms**. In particular, the name of `TSDC_tripno_42648_cycle.csv`
-  indicates a trip from NREL's Transportation Secure Data Center, whose data carry their own
-  terms of use (not checked), and some cycles are defined by regulatory bodies (US EPA, UNECE WLTP/WMTC).
-* Our CC BY 4.0 / MIT grants do **not** apply to these files.
-* If you need to redistribute them, fetch them from the FASTSim repository at the pinned
-  commit and check the licence there. To use this repository without redistributing them,
-  delete this folder and restore it from upstream.
+`la92.csv`, `sc03.csv` and `nycc.csv` were converted to the same column format from the Dynamometer Drive Schedules published by the United
+States Environmental Protection Agency:
 
-If you use these cycles, please cite FASTSim (NREL) as requested in its repository.
+* https://www.epa.gov/sites/default/files/2015-10/la92dds.txt
+* https://www.epa.gov/sites/default/files/2015-10/sc03col.txt
+* https://www.epa.gov/system/files/other-files/2025-03/epa-new-york-city-cycle.txt
+
+Please cite FASTSim (NREL) and the EPA when using these files.

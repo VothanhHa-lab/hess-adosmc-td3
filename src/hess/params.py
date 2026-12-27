@@ -23,10 +23,13 @@ NAMES = [
     # --- extensions for the two-tier (agent-supervised) study ---
     "vsc_ref", "kE", "Prec_max",      # SC energy-recovery term in the allocation
     "k_min", "beta", "tau_f", "tau_env",  # adaptive switching gain of A-DO-SMC
-    # --- DO-ASMC baseline (increase-decrease adaptive gain driven by the sliding variable) ---
-    "phi0", "gamma_a", "eps_s",       # fixed boundary layer, adaptation rate, adaptation threshold
-    "phi_fix",                        # >0: A-DO-SMC with a fixed boundary layer phi_fix (ablation)
-    "k_max", "tau_s",                 # DO-ASMC variant: upper gain bound (0 = none), low-pass on |s| in the law (0 = none)
+    # --- revision R1 (all default to 0 = behaviour of the submitted code) ---
+    "phi0",                           # > 0: fixed boundary layer [V] for A-DO-SMC / DO-ASMC; 0: scaled layer ks/k'
+    "nosat",                          # 1: replace sat(.) by its linear argument in A-DO-SMC (pure gain scheduling)
+    "as_eps", "as_gam", "as_kmax", "as_taus",  # DO-ASMC, Eq. (19): threshold, rate, projection (0 = none), |s| filter (0 = none)
+    "prec_ir",                        # 1: P_rec uses v_sc,m + Resr*i_sc,m (IR-compensated, = v_C) instead of v_sc,m
+    "uv_ir",                          # 1: SC under/over-voltage cut-off tests the IR-compensated voltage (diagnostic only)
+    "ci_dosmc",                       # 1: DO-SMC freezes its integral outside the layer, as A-DO-SMC and DO-ASMC do
 ]
 IDX = {n: i for i, n in enumerate(NAMES)}
 NP = len(NAMES)
@@ -40,11 +43,12 @@ NP = len(NAMES)
  TS, N_SUB, SWITCHED, DELAY, CTRL, LOAD_SCALE,
  SIG_V, SIG_I,
  VSC_REF, KE, PREC_MAX, K_MIN, BETA, TAU_F, TAU_ENV,
- PHI0, GAMMA_A, EPS_S, PHI_FIX, K_MAX, TAU_S) = range(NP)
+ PHI0, NOSAT, AS_EPS, AS_GAM, AS_KMAX, AS_TAUS, PREC_IR, UV_IR, CI_DOSMC) = range(NP)
 
-CTRL_PI, CTRL_DOSMC, CTRL_MPC, CTRL_ADOSMC, CTRL_ASMC = 0, 1, 2, 3, 4
-CTRL_NAMES = {CTRL_PI: "PI", CTRL_DOSMC: "DO-SMC", CTRL_MPC: "Robust MPC", CTRL_ADOSMC: "A-DO-SMC",
-              CTRL_ASMC: "DO-ASMC"}
+CTRL_PI, CTRL_DOSMC, CTRL_MPC, CTRL_ADOSMC = 0, 1, 2, 3
+CTRL_DOASMC = 4  # revision R1: DO-SMC with gain adapted from the sliding variable, Eq. (19) (re-implementation)
+CTRL_DOBPI = 5   # revision R1: observer-compensated PI
+CTRL_NAMES = {CTRL_PI: "PI", CTRL_DOSMC: "DO-SMC", CTRL_MPC: "Robust MPC", CTRL_ADOSMC: "A-DO-SMC", CTRL_DOASMC: "DO-ASMC", CTRL_DOBPI: "DOB-PI"}
 
 
 def load_config(path):
@@ -86,13 +90,8 @@ def build_params(cfg, ctrl, switched=False, overrides=None):
     if "supervision" in cfg:
         for k in ["vsc_ref", "kE", "Prec_max", "k_min", "beta", "tau_f", "tau_env"]:
             p[IDX[k]] = _v(cfg, "supervision", k)
-    asmc = cfg.get("do_asmc", {})
-    p[IDX["phi0"]] = float(asmc.get("phi0", {}).get("value", 0.5))
-    p[IDX["gamma_a"]] = float(asmc.get("gamma_a", {}).get("value", 1.0e4))
-    p[IDX["eps_s"]] = float(asmc.get("eps_s", {}).get("value", 0.25))
-    p[IDX["phi_fix"]] = 0.0
-    p[IDX["k_max"]] = 0.0
-    p[IDX["tau_s"]] = 0.0
+        if ctrl == CTRL_ADOSMC and "phi0" in cfg["supervision"]:   # R1: fixed boundary layer of the proposed law
+            p[IDX["phi0"]] = _v(cfg, "supervision", "phi0")
     if overrides:
         for k, val in overrides.items():
             p[IDX[k]] = float(val)

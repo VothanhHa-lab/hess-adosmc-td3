@@ -22,7 +22,7 @@ from hess.params import CTRL_ADOSMC, CTRL_ASMC  # noqa: E402
 from hess.supervisors import FixedSupervisor  # noqa: E402
 from lambda_robustness import ReplaySupervisor, schedule  # noqa: E402
 
-CFG = yaml.safe_load(open(os.path.join(ROOT, "configs", "nominal.yaml")))
+CFG = yaml.safe_load(open(os.path.join(ROOT, "configs", "submitted_law.yaml")))
 PHI0 = CFG["do_asmc"]["phi0"]["value"]
 RAW = os.path.join(ROOT, "data", "raw", "asmc"); os.makedirs(RAW, exist_ok=True)
 TUNE = json.load(open(os.path.join(ROOT, "data", "processed", "asmc_tune.json")))

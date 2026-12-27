@@ -20,7 +20,7 @@ from hess.env import run_episode  # noqa: E402
 from hess.params import CTRL_ADOSMC, CTRL_DOSMC, CTRL_MPC  # noqa: E402
 from hess.supervisors import FixedSupervisor  # noqa: E402
 
-CFG = yaml.safe_load(open(os.path.join(ROOT, "configs", "nominal.yaml")))
+CFG = yaml.safe_load(open(os.path.join(ROOT, "configs", "submitted_law.yaml")))
 RAW = os.path.join(ROOT, "data", "raw", "tier1_m3"); os.makedirs(RAW, exist_ok=True)
 KPRIME = CFG["control"]["ks"]["value"] / CFG["control"]["phi"]["value"]
 

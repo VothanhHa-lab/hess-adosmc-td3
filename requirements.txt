@@ -1,5 +1,5 @@
-# Versions used to produce the published results (CPython 3.13.18, Linux x86_64).
-# numba 0.68.1 pulls in llvmlite 0.50.0.  PyTorch is NOT needed (TD3 is implemented in NumPy).
+# CPython 3.13, Linux x86_64. The stored results were also reproduced on macOS arm64 with CPython 3.14, numpy 2.5.5, scipy 1.18.1, numba 0.68.1.
+# PyTorch is not needed (TD3 is implemented in NumPy).
 numpy==2.5.3
 scipy==1.18.1
 numba==0.68.1

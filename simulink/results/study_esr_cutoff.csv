@@ -1,0 +1,6 @@
+isc_A,esr_drop_V,vC_at_cutoff_V,Psc_terminal_at_cutoff_kW,E_unused_kJ,E_unused_pct_of_vscmin_to_vscref,E_unused_pct_of_vscmin_to_vscmax
+100,5.4,192.9,18.75,21.569,3.287,1.948
+200,10.8,198.3,37.5,43.75,6.667,3.951
+400,21.6,209.1,75,89.949,13.71,8.122
+600,32.4,219.9,112.5,138.6,21.12,12.52
+800,43.2,230.7,150,189.7,28.91,17.13

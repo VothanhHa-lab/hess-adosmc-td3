@@ -84,6 +84,7 @@ class Episode:
         self.theta = np.array([p[IDX["taub"]], p[IDX["vsc_ref"]], p[IDX["lam"]]])
         seed_rng(self.seed)
         self.tot = np.zeros(NSTAT); self.tot[9] = 1e9; self.tot[10] = -1e9
+        self.tot[20] = 1e9; self.tot[21] = -1e9
         self.decision_log = []
         return self.obs()
 
@@ -151,7 +152,7 @@ class Episode:
     def step(self, th):
         if th is not None:
             self.apply_theta(th)
-        st = np.zeros(NSTAT); st[9] = 1e9; st[10] = -1e9
+        st = np.zeros(NSTAT); st[9] = 1e9; st[10] = -1e9; st[20] = 1e9; st[21] = -1e9
         self.ilog, self.status = run_chunk(self.p, self.x, self.mem, self.pend, self.blk, st, self.k,
                                            self.nchunk, self.t0tab, self.dtab, self.Ptab,
                                            self.mpc["H"], self.mpc["Hinv"], self.mpc["F"], self.mpc["margin"],
@@ -161,11 +162,12 @@ class Episode:
         self.last_stats = st
         self.Dhist.append(self.dhat())
         # accumulate totals
-        for i in (0, 1, 3, 5, 7, 8, 11, 12, 13, 14, 15, 16):
+        for i in (0, 1, 3, 5, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18, 19):
             self.tot[i] += st[i]
-        for i in (2, 4, 6, 10):
+        for i in (2, 4, 6, 10, 21):
             self.tot[i] = max(self.tot[i], st[i])
         self.tot[9] = min(self.tot[9], st[9])
+        self.tot[20] = min(self.tot[20], st[20])
         r, terms = self.reward(st)
         done = self.dec >= self.ndec or self.status != 0
         if self.status != 0:
@@ -183,10 +185,13 @@ class Episode:
             "ib_rms_A": float(np.sqrt(T[3] / n)), "ib_peak_A": float(T[4]),
             "ib_slew_rms_Aps": float(np.sqrt(T[5] / max(T[7], 1))), "ib_slew_max_Aps": float(T[6]),
             "ib_Ah": float(T[11] / 3600.0), "isc_rms_A": float(np.sqrt(T[13] / n)),
+            "rms_du_A": float(np.sqrt(T[16] / max(T[17], 1))),
+            "t_e5_s": float(T[18] * self.Ts), "t_e50_s": float(T[19] * self.Ts),
+            "vdc_min_V": float(T[20]), "vdc_max_V": float(T[21]),
+            "outside_layer_n": float(T[15]), "outside_layer_frac": float(T[15] / n),
             "sat_frac": float(T[8] / n), "vsc_min_V": float(T[9]), "vsc_max_V": float(T[10]),
             "vsc_final_V": float(self.x[3]), "soc_b_final": float(self.x[4]),
             "ks_mean_Vps": float(T[12] / n),
-            "du_rms_A": float(np.sqrt(T[16] / n)), "du_tv_A": float(T[15]),
             "constraint_violation": bool(T[4] > 1.01 * self.p[IDX["Ibmax"]]),
         }
 

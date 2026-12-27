@@ -5,17 +5,18 @@ Same plant as kernel.py, but:
   * simulation advances in chunks so a supervisory agent can change
     (taub, vsc_ref, lam) between chunks while all states persist,
   * allocation includes an SC energy-recovery term,
-  * controller 3 = A-DO-SMC (adaptive switching gain + conditional integrator),
-  * controller 4 = DO-ASMC baseline (same NDO and integrator, gain adapted from |s|, fixed layer).
+  * controller 3 = A-DO-SMC (adaptive switching gain + conditional integrator).
 
 Controller memory layout (mem):
   0 xi, 1 z, 2 Pb_f, 3 ib_int, 4 isc_int, 5 Dhat_prev, 6 dD_filt, 7 env, 8 e_last,
-  9 ks_last, 10 phi_last, 11 K (DO-ASMC adaptive gain), 12 u_prev
+  9 ks_last, 10 phi_last, 11 outside-layer flag, 12 K (DO-ASMC), 13 filtered |s| (DO-ASMC),
+  14 previous u, 15 previous u valid
 Aux statistics (stats) accumulated per chunk (reset by caller):
   0 n, 1 sum e^2, 2 max|e|, 3 sum ib^2, 4 max|ib|, 5 sum slew^2, 6 max|slew|, 7 n_slew,
   8 n_sat, 9 min vsc, 10 max vsc, 11 sum |ib|*Ts, 12 sum ks, 13 sum isc^2,
-  14 sum P* (measured v_dc * u; controller-internal load estimate for the MPC-EMS baseline),
-  15 sum |du| (applied command increment per sample), 16 sum du^2
+  15 number of samples with |s| > phi_s (outside the boundary layer; sliding-mode controllers only)
+  14 sum P* (measured v_dc * u; controller-internal load estimate for the MPC-EMS baseline)
+  R1: 16 sum (u_k - u_{k-1})^2, 17 its count, 18 n(|e|>5 V), 19 n(|e|>50 V), 20 min vdc, 21 max vdc
 Block state for the 1 ms battery-current slew (blk): 0 sum, 1 count, 2 prev mean, 3 have prev
 """
 import numpy as np
@@ -27,13 +28,13 @@ from .params import (CDC, LB, LSC, RB, RSC, R0B, OCV_NOM, OCV_SLOPE, SOC_REF, QB
                      CV, TAUB, WCI, KI_RATIO, ALLOC_MODE, KP_PI, KI_PI, CDC_NOM, LB_NOM, LSC_NOM,
                      TS, N_SUB, DELAY, CTRL, LOAD_SCALE, SIG_V, SIG_I,
                      VSC_REF, KE, PREC_MAX, K_MIN, BETA, TAU_F, TAU_ENV,
-                     PHI0, GAMMA_A, EPS_S, PHI_FIX, K_MAX, TAU_S)
+                     PHI0, NOSAT, AS_EPS, AS_GAM, AS_KMAX, AS_TAUS, PREC_IR, UV_IR, CI_DOSMC)
 
 NX = 9
-NMEM = 14
-NSTAT = 17
+NMEM = 16
+NSTAT = 22
 LOG_COLS = ["t", "vdc", "iLb", "iLsc", "vb_t", "vC_sc", "soc_b", "P_L", "u", "u_un", "Dhat",
-            "Dtrue", "ks", "phi", "taub", "vsc_ref", "lam", "iLb_ref", "iLsc_ref"]
+            "Dtrue", "ks", "phi", "taub", "vsc_ref", "lam", "iLb_ref", "iLsc_ref", "s"]
 NLOG = len(LOG_COLS)
 
 
@@ -100,13 +101,15 @@ def ctrl_step2(p, mem, vdc_m, iLb_m, iLsc_m, vb_m, vsc_m, H, Hinv, F, margin, dw
     xi = mem[0]
     kprime = p[KS] / p[PHI]           # boundary-layer slope (fixed: 240 1/s)
 
-    dis_sc = p[ISCMAX] if vsc_m > p[VSCMIN] else 0.0
-    ch_sc = p[ISCMAX] if vsc_m < p[VSCMAX] else 0.0
+    vlim = vsc_m + p[RESR] * iLsc_m if p[UV_IR] > 0.5 else vsc_m
+    dis_sc = p[ISCMAX] if vlim > p[VSCMIN] else 0.0
+    ch_sc = p[ISCMAX] if vlim < p[VSCMAX] else 0.0
     umax = (vb_m * p[IBMAX] + vsc_m * dis_sc) / vdc_m
     umin = -(vb_m * p[IBMAX] + vsc_m * ch_sc) / vdc_m
 
     Dhat = 0.0
     ks = 0.0
+    s = 0.0
     phi = p[PHI]
     integrate_ok = True
     if ctrl == 0:
@@ -116,6 +119,8 @@ def ctrl_step2(p, mem, vdc_m, iLb_m, iLsc_m, vb_m, vsc_m, H, Hinv, F, margin, dw
         ks = p[KS]
         s = e + p[CV] * xi
         u_un = C * (-Dhat - p[CV] * e - ks * sat1(s / phi))
+        if p[CI_DOSMC] > 0.5 and abs(s) > phi:   # R1 check: conditional integration as in A-DO-SMC
+            integrate_ok = False
     elif ctrl == 2:
         Dhat = mem[1] + lam * e
         N = margin.shape[0]
@@ -131,28 +136,32 @@ def ctrl_step2(p, mem, vdc_m, iLb_m, iLsc_m, vb_m, vsc_m, H, Hinv, F, margin, dw
             d_unc -= Hinv[0, j] * g[j]
         u_un = C * (d_unc - Dhat)
     elif ctrl == 4:
-        # DO-ASMC baseline: same NDO, sliding variable and conditional integrator; switching gain
-        # adapted by the increase-decrease law dK/dt = gamma*|s|*sgn(|s| - eps_s), projected onto
-        # K >= K_min; fixed boundary layer phi0.
+        # DO-ASMC (revision R1 re-implementation of Eq. (19), after Plestan et al. 2010):
+        # Kdot = gamma*|s|*sgn(|s|-eps), K_min <= K <= K_max (projection optional), |s| optionally
+        # low-pass filtered in the adaptation law; layer phi0 (fixed) or K/k' (phi0 = 0).
         Dhat = mem[1] + lam * e
-        K = mem[11] if mem[11] > 0.0 else p[K_MIN]
-        phi = p[PHI0]
-        ks = K
         s = e + p[CV] * xi
-        u_un = C * (-Dhat - p[CV] * e - K * sat1(s / phi))
-        if abs(s) > phi:
-            integrate_ok = False
-        a = abs(s)
-        if p[TAU_S] > 0.0:              # optional low-pass on |s| (variant with projection and filtering)
-            mem[13] += Ts / p[TAU_S] * (a - mem[13])
-            a = mem[13]
-        sg = 1.0 if a > p[EPS_S] else (-1.0 if a < p[EPS_S] else 0.0)
-        K = K + Ts * p[GAMMA_A] * a * sg
+        sa = abs(s)
+        if p[AS_TAUS] > 0.0:
+            mem[13] += Ts / p[AS_TAUS] * (sa - mem[13])
+            sa = mem[13]
+        K = mem[12] if mem[12] > p[K_MIN] else p[K_MIN]
+        K += Ts * p[AS_GAM] * sa * (1.0 if sa > p[AS_EPS] else (-1.0 if sa < p[AS_EPS] else 0.0))
         if K < p[K_MIN]:
             K = p[K_MIN]
-        if p[K_MAX] > 0.0 and K > p[K_MAX]:
-            K = p[K_MAX]
-        mem[11] = K
+        if p[AS_KMAX] > 0.0 and K > p[AS_KMAX]:
+            K = p[AS_KMAX]
+        mem[12] = K
+        ks = K
+        phi = p[PHI0] if p[PHI0] > 0.0 else ks / kprime
+        u_un = C * (-Dhat - p[CV] * e - ks * sat1(s / phi))
+        if abs(s) > phi:
+            integrate_ok = False
+    elif ctrl == 5:
+        # DOB-PI (revision R1): PI with the same small-signal poles + the same disturbance observer.
+        # Purely linear: no switching term, no layer, no gain adaptation.
+        Dhat = mem[1] + lam * e
+        u_un = C * (-Dhat - p[KP_PI] * e - p[KI_PI] * xi)
     else:
         # A-DO-SMC: |D~| estimated from the NDO itself (dDhat/dt = lam*D~), envelope,
         # ks = k_min + beta*env enforces Eq.(38) online; phi = ks/k' keeps the small-signal
@@ -165,16 +174,21 @@ def ctrl_step2(p, mem, vdc_m, iLb_m, iLsc_m, vb_m, vsc_m, H, Hinv, F, margin, dw
         envd = mem[7] * np.exp(-Ts / p[TAU_ENV])
         mem[7] = dtil if dtil > envd else envd
         ks = p[K_MIN] + p[BETA] * mem[7]
-        phi = ks / kprime if p[PHI_FIX] <= 0.0 else p[PHI_FIX]
+        phi = p[PHI0] if p[PHI0] > 0.0 else ks / kprime
         s = e + p[CV] * xi
-        u_un = C * (-Dhat - p[CV] * e - ks * sat1(s / phi))
-        if abs(s) > phi:
-            integrate_ok = False
+        if p[NOSAT] > 0.5:            # R1 ablation: same scheduled slope ks/phi, no saturation of the layer
+            u_un = C * (-Dhat - p[CV] * e - ks * (s / phi))
+        else:
+            u_un = C * (-Dhat - p[CV] * e - ks * sat1(s / phi))
+            if abs(s) > phi:
+                integrate_ok = False
     if ctrl == 2:
         u = clip(C * (dwork[0] - Dhat), umin, umax)
     else:
         u = clip(u_un, umin, umax)
     mem[9] = ks
+    if ctrl == 1 or ctrl == 3 or ctrl == 4:
+        mem[11] = 1.0 if abs(s) > phi else 0.0
     mem[10] = phi
 
     if integrate_ok and (u == u_un or (u_un - u) * e > 0.0):
@@ -187,7 +201,8 @@ def ctrl_step2(p, mem, vdc_m, iLb_m, iLsc_m, vb_m, vsc_m, H, Hinv, F, margin, dw
     # allocation: LPF share + SC energy recovery, SC shortfall redistributed to battery
     Pstar = vdc_m * u
     mem[2] += Ts / p[TAUB] * (Pstar - mem[2])
-    Prec = clip(p[KE] * 0.5 * p[CSC] * (p[VSC_REF] ** 2 - vsc_m ** 2), -p[PREC_MAX], p[PREC_MAX])
+    vE = vsc_m + p[RESR] * iLsc_m if p[PREC_IR] > 0.5 else vsc_m
+    Prec = clip(p[KE] * 0.5 * p[CSC] * (p[VSC_REF] ** 2 - vE ** 2), -p[PREC_MAX], p[PREC_MAX])
     Pb1 = clip(mem[2] + Prec, -vb_m * p[IBMAX], vb_m * p[IBMAX])
     Psc = clip(Pstar - Pb1, -vsc_m * ch_sc, vsc_m * dis_sc)
     Pb = clip(Pstar - Psc, -vb_m * p[IBMAX], vb_m * p[IBMAX])
@@ -208,7 +223,7 @@ def ctrl_step2(p, mem, vdc_m, iLb_m, iLsc_m, vb_m, vsc_m, H, Hinv, F, margin, dw
     dsc = clip(ds_un, 0.0, p[DMAX])
     if dsc == ds_un:
         mem[4] += Ts * kis * es
-    return db, dsc, u, u_un, Dhat, ks, phi, iLb_ref, iLsc_ref
+    return db, dsc, u, u_un, Dhat, ks, phi, iLb_ref, iLsc_ref, s
 
 
 @njit(cache=True)
@@ -237,7 +252,7 @@ def run_chunk(p, x, mem, pend, blk, stats, k0, nsteps, t0tab, dtab, Ptab,
         iLsc_m = iLsc + p[SIG_I] * np.random.normal()
         vb_m = vb_t + p[SIG_V] * np.random.normal()
         vsc_m = vsc_t + p[SIG_V] * np.random.normal()
-        db, dsc, u, u_un, Dhat, ks, phi, ibr, iscr = ctrl_step2(
+        db, dsc, u, u_un, Dhat, ks, phi, ibr, iscr, s = ctrl_step2(
             p, mem, vdc_m, iLb_m, iLsc_m, vb_m, vsc_m, H, Hinv, F, margin, dwork, lo, hi)
         if p[DELAY] > 0.5:
             pend[0] = pend[2]; pend[1] = pend[3]; pend[2] = db; pend[3] = dsc
@@ -263,11 +278,20 @@ def run_chunk(p, x, mem, pend, blk, stats, k0, nsteps, t0tab, dtab, Ptab,
         stats[12] += ks
         stats[13] += iLsc * iLsc
         stats[14] += vdc_m * u
-        if k > 0:
-            du = u - mem[12]
-            stats[15] += abs(du)
+        stats[15] += mem[11]
+        if mem[15] > 0.5:
+            du = u - mem[14]
             stats[16] += du * du
-        mem[12] = u
+            stats[17] += 1.0
+        mem[14] = u; mem[15] = 1.0
+        if abs(e) > 5.0:
+            stats[18] += 1.0
+        if abs(e) > 50.0:
+            stats[19] += 1.0
+        if vdc < stats[20]:
+            stats[20] = vdc
+        if vdc > stats[21]:
+            stats[21] = vdc
         blk[0] += iLb
         blk[1] += 1.0
         if blk[1] >= blkn:
@@ -289,7 +313,7 @@ def run_chunk(p, x, mem, pend, blk, stats, k0, nsteps, t0tab, dtab, Ptab,
             log[ilog, 11] = (iinj - PL / vdc) / p[CDC] - u / p[CDC_NOM]
             log[ilog, 12] = ks; log[ilog, 13] = phi; log[ilog, 14] = p[TAUB]
             log[ilog, 15] = p[VSC_REF]; log[ilog, 16] = p[LAM]
-            log[ilog, 17] = ibr; log[ilog, 18] = iscr
+            log[ilog, 17] = ibr; log[ilog, 18] = iscr; log[ilog, 19] = s
             ilog += 1
 
         for j in range(nsub):

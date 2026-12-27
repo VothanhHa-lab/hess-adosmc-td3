@@ -1,0 +1,206 @@
+{
+ "locked_at": "2026-12-24T10:39:29+0700",
+ "rta": {
+  "margin_V": 0.0,
+  "hyst_V": 5.0
+ },
+ "agents": [
+  11,
+  22,
+  33,
+  44,
+  55,
+  66,
+  77,
+  88,
+  99,
+  110
+ ],
+ "items": [
+  [
+   "us06",
+   1.0,
+   101,
+   0.0,
+   0.0
+  ],
+  [
+   "us06",
+   1.0,
+   102,
+   0.0,
+   0.0
+  ],
+  [
+   "us06",
+   1.0,
+   103,
+   0.0,
+   0.0
+  ],
+  [
+   "wltc_high_3b",
+   1.0,
+   101,
+   0.0,
+   0.0
+  ],
+  [
+   "wltc_high_3b",
+   1.0,
+   102,
+   0.0,
+   0.0
+  ],
+  [
+   "wltc_high_3b",
+   1.0,
+   103,
+   0.0,
+   0.0
+  ],
+  [
+   "wltc_extrahigh_3",
+   1.0,
+   101,
+   0.0,
+   0.0
+  ],
+  [
+   "wltc_extrahigh_3",
+   1.0,
+   102,
+   0.0,
+   0.0
+  ],
+  [
+   "wltc_extrahigh_3",
+   1.0,
+   103,
+   0.0,
+   0.0
+  ],
+  [
+   "wltc_extrahigh_3",
+   1.2,
+   101,
+   0.0,
+   0.0
+  ],
+  [
+   "wltc_extrahigh_3",
+   1.2,
+   102,
+   0.0,
+   0.0
+  ],
+  [
+   "wltc_extrahigh_3",
+   1.2,
+   103,
+   0.0,
+   0.0
+  ],
+  [
+   "us06",
+   1.1,
+   101,
+   0.0,
+   0.0
+  ],
+  [
+   "us06",
+   1.1,
+   102,
+   0.0,
+   0.0
+  ],
+  [
+   "us06",
+   1.1,
+   103,
+   0.0,
+   0.0
+  ],
+  [
+   "wmtc_all",
+   1.0,
+   101,
+   0.0,
+   0.0
+  ],
+  [
+   "ftpmc1b",
+   1.0,
+   101,
+   0.0,
+   0.0
+  ],
+  [
+   "longHaulDriveCycle",
+   1.0,
+   101,
+   0.0,
+   1200.0
+  ]
+ ],
+ "primary": [
+  "runs with sat_frac > 0",
+  "max|e|",
+  "ib_rms_A",
+  "vsc_min_V",
+  "rta_on_frac"
+ ],
+ "sha256": {
+  "configs/nominal.yaml": "0289bbeb1454d5b4e308f1c3e8a7dc099680d31bc327ed94161c6cf00284376d",
+  "configs/reduced_storage.yaml": "28d35cb273169ad9417aabf03a85c8a001fc5631a582e4707698f2488870b3a7",
+  "data/agents/td3_filter_seed11_best.npz": "44c618f7d0ecd5309138f57e0507fc7adc9b8afd9842560f9465c9089b4423c7",
+  "data/agents/td3_filter_seed22_best.npz": "a65f5a0076197aae4563c1ee7f8fd4a26b81c7fe7c1ed57cdb06f17c2b9608ed",
+  "data/agents/td3_filter_seed33_best.npz": "7b6149101f11653632705837b69da380f28cea19ebb451d37a1b429de0ac71f5",
+  "data/agents/td3_filterv2_seed110_best.npz": "2333445bd929255b91f4bf49b011057e87debbce7ccb0ec9a5b3a1f375ad8395",
+  "data/agents/td3_filterv2_seed11_best.npz": "44c618f7d0ecd5309138f57e0507fc7adc9b8afd9842560f9465c9089b4423c7",
+  "data/agents/td3_filterv2_seed22_best.npz": "a65f5a0076197aae4563c1ee7f8fd4a26b81c7fe7c1ed57cdb06f17c2b9608ed",
+  "data/agents/td3_filterv2_seed33_best.npz": "7b6149101f11653632705837b69da380f28cea19ebb451d37a1b429de0ac71f5",
+  "data/agents/td3_filterv2_seed44_best.npz": "6bfe5cf35c074db31f372b9046b0d7a287728c76261f022eae7a24a8e50071fb",
+  "data/agents/td3_filterv2_seed55_best.npz": "a353acfa8d0e911c41dd3c504175c39b96b9aac1e4e3cbc50cc049bfc5843600",
+  "data/agents/td3_filterv2_seed66_best.npz": "5b56bf329e50f4661ca7aca630b059321dc207ed44c9d864ba6120833e3775a6",
+  "data/agents/td3_filterv2_seed77_best.npz": "975f8e710f387b496a3d08240970f858b181904513f9a5a80196d4f02ec72218",
+  "data/agents/td3_filterv2_seed88_best.npz": "8c6b77f3ba5c75514a95af69ad804c07cc1ec85e7cc61a85fab06ff886939177",
+  "data/agents/td3_filterv2_seed99_best.npz": "84a3bdb770fc9046f8685ed354e80b5ce48e41bab0e628dd397f4033b579f671",
+  "data/agents/td3_nofilter_seed11_best.npz": "fca12909e41dd05716f379fc27be0c55f888badbfc5e96ebbe2b22cf4ec88c6a",
+  "data/agents/td3_nofilter_seed22_best.npz": "e02982e0cdf34d992f426fb85871a2748509352a4e3548a7a6fd787898be0db3",
+  "data/agents/td3_nofilter_seed33_best.npz": "3be916394b3cde17c489fcf723c5511915949af968b54360374cc4f56f12eb92",
+  "data/cycles/NREL13.csv": "60f5e28c4bcb70e89ff6781f729c9156425530198ab7b39202b89337ce3cd930",
+  "data/cycles/TSDC_tripno_42648_cycle.csv": "ecdedcc0dc806c970ce1592551a72183106a8f18d1cd13eea5dbb9a53454f769",
+  "data/cycles/ftpmc1b.csv": "7e68e7266d4da4ea4055ee0ca57a3ad442bec4bf7bc49d72363d0ef54fb143fe",
+  "data/cycles/hwfet.csv": "fdaabe4e072abb6c9d6e04887c2f82f6a1ab146ae224d8368c2e6575f092d4d6",
+  "data/cycles/longHaulDriveCycle.csv": "01a9b600c7e61d12314e5bd1715606bcb0b0ae11dae657d1ce7488d0e76b4043",
+  "data/cycles/udds.csv": "922de020a0fa244600cccffd33149f15980db4e179035c8b85c69820b1a0b558",
+  "data/cycles/us06.csv": "db7841a81e6516748b72163ce463b3559e8ba89389a320afd034556734908fd9",
+  "data/cycles/wltc_extrahigh_3.csv": "61948a91d861dcac0b5a64e036528ed7250a87efda4b5366907db5fade1425c7",
+  "data/cycles/wltc_high_3b.csv": "ade45f7376745d343b1931c04b795feebd29b3371f28a0bbf065a3735d0ff768",
+  "data/cycles/wltc_low_3.csv": "4ecb81f5c362e68df9f4be709da0daada4ceb9f63852c80e67d6051556a5661c",
+  "data/cycles/wltc_medium_3b.csv": "36695c44deae01a6823488d113566abc9d8ceecebed3ed6efbc2018cb0b88c9c",
+  "data/cycles/wmtc_all.csv": "d2b2faa4484eae660989c5042aad7b0c8e753cf27857ea8346967d12959d3a58",
+  "data/processed/mpc_ems_selection.json": "2f8fbd3511157dab6ed77e3642e92059266d9d895b2a8345fa4266dee51bfc02",
+  "data/processed/r1_rta_design.json": "5f6364838f6fb6abddea9beea08783ff37bdd9d8c5301f97bcf41c5e75e89e2b",
+  "data/processed/validation_baselines.json": "68b1373f3582686eb38b58e486c63bc77609d2c7d2b99eaa94c4ee64b1964812",
+  "scripts/evaluate.py": "e54f22004ccaba098154e3f1f981739edc6ca9d29cf22cc69f9715295389553f",
+  "scripts/r1_eval_locked.py": "1e676ee88a66ceef578fb45c52fab3d5fc5ef6b795ebd57024ae7323dbdb0f00",
+  "scripts/r1_rta.py": "2270238ad9bda2bf3d605cdb13f8b61718133747c113301666bc17f841f4c4e7",
+  "src/hess/__init__.py": "29b7bb7cde84550d3b738438db6f517d0af214fa05e0775c6e1856aa786e6fd1",
+  "src/hess/cycles.py": "0656f09f1f949fb9e558a54197edf54487af70d9076f5d17b94696b2f81c096b",
+  "src/hess/design.py": "211672bcf066378009cb00607ea00b63a624200cee3cf9c9bc007581508d5027",
+  "src/hess/env.py": "b5662fe07bb2d15e5e86cdd13439d0812a6879291eba164ce65179a31895a7df",
+  "src/hess/kernel.py": "7330656fe4a9c943c8ce588e6400c90a37bea0fa5de573076e56cf0b2b19edae",
+  "src/hess/kernel_sup.py": "d7745bbeb4f252c18241459cf3afbe1666eae36928a5a2d941d0893633654822",
+  "src/hess/metrics.py": "df926a4046b605a6c28493409c03ce6c3ca2ccff3c46410d9d98c93a87cb7123",
+  "src/hess/params.py": "e586eb1bb6bf234d09a54b90c297ce4dd4ae40fe6bb30583bf7b13268e0e631d",
+  "src/hess/plots.py": "505abf85617db663bb3e6a2b6a7b317fcafa663b275f0868e5f77cae4e656b18",
+  "src/hess/scenarios.py": "2cc13557276df1ab3a95189ae1577c7e0aafd7deceb658ee9f7b033b1b599373",
+  "src/hess/sim.py": "e735fcdd2d6a42a9772d770538f5ae5c00d3409b7a6077468ae71c5de9de1563",
+  "src/hess/supervisors.py": "979d3781c21955faae882d71c9cf4b5f86b0f137b4f090db60e41113fbaad3db",
+  "src/hess/td3.py": "a7a2487cced53b13304ce539302147bd2c85f4a2f6b2d7da65eb0ab6b85a2674",
+  "src/hess/timing.py": "5abe225ece01d2aef431fb1dbe97c76dd12b9a56a1f27795fc31239fed24b3b4"
+ }
+}
